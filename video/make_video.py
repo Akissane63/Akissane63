@@ -126,12 +126,12 @@ def build_wheel():
     # moyeu : petite maison / lucarne
     hub = 78 * SS
     d.ellipse([c - hub, c - hub, c + hub, c + hub], fill=NAVY, outline=ORANGE, width=7 * SS)
-    s = SS
-    house = [(c - 40 * s, c + 30 * s), (c - 40 * s, c - 5 * s), (c, c - 42 * s),
-             (c + 40 * s, c - 5 * s), (c + 40 * s, c + 30 * s)]
-    d.line(house + [house[0]], fill=WHITE, width=6 * s, joint="curve")
-    d.rectangle([c - 11 * s, c + 2 * s, c + 11 * s, c + 30 * s], outline=ORANGE, width=5 * s)
-    d.text((c, c - 9 * s), "€", font=font("sans_black", 22 * s), fill=ORANGE, anchor="mm")
+    mark = Image.open(os.path.join(HERE, "assets", "logo_noir.png")).convert("RGBA")
+    mark = mark.crop((0, 0, mark.width, int(mark.height * 0.74)))
+    mark = mark.crop(mark.getbbox())
+    mw = int(hub * 1.45)
+    mark = mark.resize((mw, round(mark.height * mw / mark.width)), Image.LANCZOS)
+    img.alpha_composite(mark, (c - mark.width // 2 + 4 * SS, c - mark.height // 2 + 4 * SS))
 
     return img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
 
@@ -298,34 +298,6 @@ def hand_underline(draw, x0, x1, y, progress, color=ORANGE, width=8, seed=0):
         draw.line(pts, fill=color, width=width, joint="curve")
 
 
-# ---------------------------------------------------------------- logo
-def draw_logo(scale=1.0, on_dark=True):
-    """Logo « A LA LUCARNE de l'immobilier » (texte + maison à lucarne)."""
-    s = 3
-    k = scale * s
-    w, h = int(760 * k), int(300 * k)
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    main = WHITE if on_dark else NAVY
-    # toit + lucarne
-    cx = w / 2
-    roof = [(cx - 330 * k, 120 * k), (cx - 60 * k, 20 * k), (cx + 330 * k, 120 * k)]
-    d.line(roof, fill=ORANGE, width=int(12 * k), joint="curve")
-    lx = cx + 120 * k
-    luc = [(lx - 45 * k, 92 * k), (lx - 45 * k, 45 * k), (lx, 18 * k),
-           (lx + 45 * k, 45 * k), (lx + 45 * k, 108 * k)]
-    d.line(luc, fill=ORANGE, width=int(9 * k), joint="curve")
-    d.rectangle([lx - 20 * k, 52 * k, lx + 20 * k, 92 * k], outline=main, width=int(6 * k))
-    d.line([lx, 52 * k, lx, 92 * k], fill=main, width=int(4 * k))
-    d.line([lx - 20 * k, 72 * k, lx + 20 * k, 72 * k], fill=main, width=int(4 * k))
-    # textes
-    d.text((cx, 172 * k), "A LA LUCARNE", font=font("sans_black", int(84 * k)),
-           fill=main, anchor="mm")
-    d.text((cx + 120 * k, 255 * k), "de l'immobilier", font=font("hand", int(72 * k)),
-           fill=ORANGE, anchor="mm")
-    return img.resize((w // s, h // s), Image.LANCZOS)
-
-
 # ---------------------------------------------------------------- backgrounds
 def make_bg():
     y = np.linspace(0, 1, H)[:, None]
@@ -362,8 +334,18 @@ def make_end_bg():
 BG = make_bg()
 END_BG = make_end_bg()
 WHEEL = build_wheel()
-LOGO_DARK = draw_logo(0.62, on_dark=True)
-LOGO_LIGHT = draw_logo(1.15, on_dark=False)
+def load_logo(name, width):
+    im = Image.open(os.path.join(HERE, "assets", name)).convert("RGBA")
+    return im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+
+
+# Logo officiel (extrait de la photo fournie par extract_logo.py)
+LOGO_DARK = load_logo("logo_blanc.png", 380)
+LOGO_LIGHT = load_logo("logo_noir.png", 800)
+# le « V » orange seul, pour le moyeu de la roue
+_mark = Image.open(os.path.join(HERE, "assets", "logo_noir.png")).convert("RGBA")
+MARK = _mark.crop((0, 0, _mark.width, int(_mark.height * 0.74)))
+MARK = MARK.crop(MARK.getbbox())
 
 TITLE, _ = text_layer([
     ("Combien vaut", font("sans_black", 78), WHITE, 6),
@@ -406,7 +388,7 @@ def render(t):
     d = ImageDraw.Draw(frame)
 
     # logo en haut
-    paste_center(frame, LOGO_DARK, W / 2, 150)
+    paste_center(frame, LOGO_DARK, W / 2, 140)
 
     # géométrie de la roue (grande → petite)
     k = ease_in_out(phase(t, T_SHRINK, 1.0))
@@ -483,7 +465,7 @@ def render_end(t):
     s = ease_out_back(phase(te, 0.2, 0.7))
     if s > 0.01:
         logo = LOGO_LIGHT.resize((max(1, int(LOGO_LIGHT.width * s)), max(1, int(LOGO_LIGHT.height * s))), Image.LANCZOS)
-        paste_center(frame, logo, W / 2, 620)
+        paste_center(frame, logo, W / 2, 600)
     # accroche
     p = ease_in_out(phase(te, 0.9, 1.6))
     lay = wipe_lines(END_TXT, END_BOX, p)

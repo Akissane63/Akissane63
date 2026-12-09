@@ -43,6 +43,7 @@ Bien cordialement,
 Abdellatif Kissane
 Conseiller immobilier – À La Lucarne
 06 59 92 63 37 · abdellatifkissane@alalucarne.com
+akissane.alalucarne.net
 
 *Vous ne souhaitez plus recevoir mes messages ? Répondez simplement « STOP ».*
 
@@ -64,7 +65,7 @@ Concrètement, pour un bien que vous me confiez, cela donne :
 Avez-vous en ce moment un bien (succession, licitation, vente classique) sur lequel un relais pour les visites vous serait utile ?
 
 Bien cordialement,
-Abdellatif Kissane – 06 59 92 63 37
+Abdellatif Kissane – 06 59 92 63 37 – akissane.alalucarne.net
 
 ---
 

@@ -8,7 +8,7 @@
 
 ## 1. Avant l'envoi (½ journée)
 1. **E-mails** : les 35 sont remplis. Ce sont les adresses publiques des offices, relevées sur l'annuaire de la Chambre des notaires d'Auvergne (cina.notaires.fr), notaires.fr ou le site de l'office. 4 sont signalées « à vérifier » dans la colonne Notes. Pour toucher la bonne personne, demandez au premier appel le nom et l'e-mail du ou de la négociateur·rice.
-2. **Insérer le logo** dans `email-E1-notaires.html` (version blanche + V orange pour le bandeau bleu nuit).
+2. **Logo** : il est intégré (`logo-a-la-lucarne-blanc.png` sur le bandeau bleu nuit ; `logo-a-la-lucarne.png` pour les fonds clairs). Avant l'envoi, importez-le dans votre outil d'e-mailing ou sur votre site et remplacez le `src` de l'image par son adresse en ligne.
 3. **Faire valider le volet honoraires** par le réseau À La Lucarne (titulaire de la carte T). Le partage d'honoraires entre un notaire et un agent immobilier est encadré par les règles de la profession notariale. C'est pour cela que le texte parle d'un « cadre défini ensemble » plutôt que de « partage de commission ».
 4. **S'envoyer un test** sur Gmail et Outlook pour vérifier l'affichage.
 

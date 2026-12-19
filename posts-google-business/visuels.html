@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Visuels posts Google – À La Lucarne</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --creme:#faf1e8; --terracotta:#c48460; --texte:#333331; --orange:#ef8a2c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ddd; font-family:'Open Sans',Arial,sans-serif; color:var(--texte); }
+  .post { width:1200px; height:900px; background:var(--creme); position:relative; overflow:hidden; margin:0 auto 40px; }
+  .gauche { position:absolute; left:80px; top:70px; width:600px; height:760px; display:flex; flex-direction:column; }
+  .logo { width:190px; }
+  .label { margin-top:70px; font-size:20px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--terracotta); }
+  h1 { margin-top:22px; font-size:62px; line-height:1.1; font-weight:800; }
+  .manuscrit { font-family:'Caveat',cursive; font-weight:700; color:var(--orange); font-size:50px; margin-top:20px; transform:rotate(-2deg); transform-origin:left; }
+  .manuscrit svg { display:block; margin-top:-6px; }
+  ul { list-style:none; margin-top:24px; }
+  li { font-size:27px; line-height:1.45; padding-left:38px; position:relative; margin-bottom:6px; }
+  li::before { content:""; position:absolute; left:0; top:13px; width:18px; height:18px; border-radius:50%; background:var(--terracotta); }
+  .pied { margin-top:auto; font-size:22px; font-weight:600; letter-spacing:.04em; }
+  .pied span { color:var(--terracotta); }
+  .arche { position:absolute; right:80px; bottom:0; width:400px; height:640px; border-radius:200px 200px 0 0;
+           background:linear-gradient(170deg,#f1a65a 0%,#d98a52 45%,var(--terracotta) 100%); display:flex; align-items:center; justify-content:center; }
+  .arche svg { width:220px; height:220px; }
+  .bande { position:absolute; left:0; right:0; bottom:0; height:14px; background:var(--terracotta); opacity:.35; }
+  .grand { font-size:150px; font-weight:800; color:#fff; line-height:1; text-align:center; }
+  .grand small { display:block; font-size:34px; font-weight:600; letter-spacing:.15em; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<!-- POST 1 : présentation -->
+<section class="post" id="post1">
+  <div class="gauche">
+    <img class="logo" src="logo-a-la-lucarne.png" alt="À La Lucarne">
+    <div class="label">Clermont-Ferrand &amp; alentours</div>
+    <h1>Votre conseiller immobilier de proximité</h1>
+    <div class="manuscrit">Vendre · Acheter · Estimer
+      <svg width="420" height="16" viewBox="0 0 420 16"><path d="M4 10 C 110 2, 300 2, 416 9" stroke="#ef8a2c" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <ul>
+      <li>Un seul interlocuteur, du premier rendez-vous à la signature</li>
+      <li>Une connaissance fine du marché clermontois</li>
+    </ul>
+    <div class="pied">Abdellatif Kissane · <span>akissane.alalucarne.net</span></div>
+  </div>
+  <div class="arche">
+    <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 48 L50 18 L86 48"/><path d="M24 40 V84 H76 V40"/><path d="M44 84 V64 H56 V84"/><rect x="31" y="48" width="11" height="10"/><rect x="58" y="48" width="11" height="10"/>
+    </svg>
+  </div>
+  <div class="bande"></div>
+</section>
+
+<!-- POST 2 : estimation -->
+<section class="post" id="post2">
+  <div class="gauche">
+    <img class="logo" src="logo-a-la-lucarne.png" alt="À La Lucarne">
+    <div class="label">Estimation</div>
+    <h1>Combien vaut votre bien aujourd'hui&nbsp;?</h1>
+    <div class="manuscrit">Le juste prix, ça change tout
+      <svg width="470" height="16" viewBox="0 0 470 16"><path d="M4 10 C 120 2, 340 2, 466 9" stroke="#ef8a2c" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <ul>
+      <li>Visite de votre bien et analyse des ventes récentes du quartier</li>
+      <li>Un avis de valeur argumenté, expliqué de vive voix</li>
+    </ul>
+    <div class="pied">Abdellatif Kissane · <span>akissane.alalucarne.net</span></div>
+  </div>
+  <div class="arche">
+    <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 44 L40 20 L70 44"/><path d="M18 38 V76 H62 V38"/><circle cx="66" cy="66" r="16"/><path d="M78 78 L92 92"/><path d="M60 66 h12 M66 60 v12" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="bande"></div>
+</section>
+
+<!-- POST 3 : conseil vendeur -->
+<section class="post" id="post3">
+  <div class="gauche">
+    <img class="logo" src="logo-a-la-lucarne.png" alt="À La Lucarne">
+    <div class="label">Conseil vendeur</div>
+    <h1>3 choses à faire avant de mettre en vente</h1>
+    <ul style="margin-top:34px">
+      <li>Faire réaliser les diagnostics, dont le DPE</li>
+      <li>Désencombrer et aérer chaque pièce</li>
+      <li>Rassembler factures de travaux et taxe foncière</li>
+    </ul>
+    <div class="manuscrit" style="font-size:46px">Un bien prêt se vend mieux !</div>
+    <div class="pied">Abdellatif Kissane · <span>akissane.alalucarne.net</span></div>
+  </div>
+  <div class="arche">
+    <div class="grand">3<small>CONSEILS</small></div>
+  </div>
+  <div class="bande"></div>
+</section>
+
+<!-- POST 4 : projet 2027 -->
+<section class="post" id="post4">
+  <div class="gauche">
+    <img class="logo" src="logo-a-la-lucarne.png" alt="À La Lucarne">
+    <div class="label">Nouvelle année</div>
+    <h1>Un projet immobilier en 2027&nbsp;?</h1>
+    <div class="manuscrit">Parlons-en dès maintenant
+      <svg width="440" height="16" viewBox="0 0 440 16"><path d="M4 10 C 110 2, 320 2, 436 9" stroke="#ef8a2c" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <ul>
+      <li>Vendre, acheter, ou les deux à la fois</li>
+      <li>Un calendrier clair pour avancer sans stress</li>
+    </ul>
+    <div class="pied">Prenez rendez-vous · <span>akissane.alalucarne.net</span></div>
+  </div>
+  <div class="arche">
+    <div class="grand">2027<small>VOS PROJETS</small></div>
+  </div>
+  <div class="bande"></div>
+</section>
+
+</body>
+</html>
